@@ -103,7 +103,7 @@ npm run new:exam -- <slug> --year 2024 --subject 高考數學 --no 新課標I-5
 
 ## 部署
 
-正式站是 [lab.lambliver.dev](https://lab.lambliver.dev/)，由 Vercel 從 `main` 建置並提供靜態 `dist/`。GitHub Actions（[`.github/workflows/ci.yml`](.github/workflows/ci.yml)）負責型別、單元測試、內容與整合稽核、字型覆蓋、建置及瀏覽器回歸檢查。日常更新合併到 `main` 後由 Vercel 發布。
+正式站是 [lab.lambliver.dev](https://lab.lambliver.dev/)，由 Vercel 從 `main` 建置並提供靜態 `dist/`。GitHub Actions（[`.github/workflows/ci.yml`](.github/workflows/ci.yml)）負責型別、單元測試、內容與整合稽核、字型覆蓋、建置及瀏覽器回歸檢查。CI 的瀏覽器工作重用建置工作產生的 `dist/works/index.html` 驗證靜態輸出，其他互動案例由測試伺服器提供。日常更新合併到 `main` 後由 Vercel 發布。
 
 ## 流量與留言
 
