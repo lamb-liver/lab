@@ -10,7 +10,7 @@
 
 ## 快速開始
 
-需求：Node.js 22.12 以上。
+需求：Node.js 22.23.4 以上。
 
 ```bash
 npm ci
@@ -68,14 +68,14 @@ Works、Explore 與 Exam 是三套獨立互動架構；新增頁面時必須同�
 
 `/exam` 把考題改寫成互動頁，每題固定四節：題意、為什麼會錯、觀念、互動怎麼看。列表用考試類別篩選，順序定義在 `src/content/utils.ts`，類別與出處標示在 `src/lib/examSource.ts`。
 
-| 類別 | slug 前綴 | 題源 | 目前題數 |
-|------|-----------|------|----------|
-| 學測數A | `gsat-` | 大考中心試卷，附答對率出處 | 5 |
-| 分科數甲 | `ast-` | 大考中心試卷，附答對率出處 | 9 |
-| AMC 12A／12B | `amc12a-`、`amc12b-` | AoPS 題目頁，標示 © MAA | 7 |
-| 高考數學 | `gaokao-` | 考生回憶整理，每題至少兩個來源 | 19 |
+| 類別 | slug 前綴 | 題源 |
+|------|-----------|------|
+| 學測數A | `gsat-` | 大考中心試卷，附答對率出處 |
+| 分科數甲 | `ast-` | 大考中心試卷，附答對率出處 |
+| AMC 12A／12B | `amc12a-`、`amc12b-` | AoPS 題目頁，標示 © MAA |
+| 高考數學 | `gaokao-` | 考生回憶整理，每題至少兩個來源 |
 
-題數以 `npm run audit:public-pages` 為準。每題的數學在 `src/exam/<slug>/geometry.ts`（附測試），畫面在 `src/systems/rendering/*ExamRender.ts`，React root 在 `src/components/exam/`。
+用 `npm run audit:public-pages` 查看公開與草稿篇數。每題的數學在 `src/exam/<slug>/geometry.ts`（附測試），畫面在 `src/systems/rendering/*ExamRender.ts`，React root 在 `src/components/exam/`。
 
 新增一題：
 
@@ -103,7 +103,7 @@ npm run new:exam -- <slug> --year 2024 --subject 高考數學 --no 新課標I-5
 
 ## 部署
 
-正式站是 [lab.lambliver.dev](https://lab.lambliver.dev/)，由 Vercel 從 `main` 建置並提供靜態 `dist/`。GitHub Actions（[`.github/workflows/ci.yml`](.github/workflows/ci.yml)）只跑 typecheck、audit、build 與 e2e，不再部署 GitHub Pages。日常更新合併到 `main` 即上線，不打 SemVer tag。
+正式站是 [lab.lambliver.dev](https://lab.lambliver.dev/)，由 Vercel 從 `main` 建置並提供靜態 `dist/`。GitHub Actions（[`.github/workflows/ci.yml`](.github/workflows/ci.yml)）負責型別、單元測試、內容與整合稽核、字型覆蓋、建置及瀏覽器回歸檢查。CI 的瀏覽器工作重用建置工作產生的 `dist/works/index.html` 驗證靜態輸出，其他互動案例由測試伺服器提供。日常更新合併到 `main` 後由 Vercel 發布。
 
 ## 流量與留言
 
