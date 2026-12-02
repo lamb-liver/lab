@@ -1,6 +1,6 @@
 # 專案文件
 
-規格、架構與編輯指南集中於此目錄。網站公開內容（作品／Explore 正文）仍在 [`src/content/`](../src/content/)。
+規格、架構與編輯指南集中於此目錄。Works、Explore 與 Exam 的網站正文位於 [`src/content/`](../src/content/)。
 
 ## 入口
 
