@@ -21,7 +21,7 @@ function usage() {
     '',
     `  --subject  one of: ${EXAM_SUBJECTS.join(', ')}`,
     `  --type     one of: ${QUESTION_TYPES.join(', ')} (AMC and Gaokao: 單選, the default)`,
-    '  --year     3-digit ROC year for Taiwan subjects; 4-digit Western year for AMC and Gaokao',
+    '  --year     3-digit ROC year for Taiwan subjects; 4-digit Western year for AMC, IMO and Gaokao',
     '',
     'Creates a draft-only Exam content skeleton and does not update registries.',
     'Draft Exam entries are available in dev and stay out of production until the release Gate passes.',
@@ -80,8 +80,8 @@ export function buildNewExamFiles(
   }
   const amc = AMC_EXAM_SUBJECTS.includes(subject);
   const gaokao = GAOKAO_EXAM_SUBJECTS.includes(subject);
-  const western = amc || gaokao;
-  type = type ?? (western ? '單選' : '多選');
+  const western = amc || gaokao || subject === 'IMO';
+  type = type ?? (subject === 'IMO' ? '非選' : western ? '單選' : '多選');
   if (!QUESTION_TYPES.includes(type)) {
     throw new Error(`Question type must be one of: ${QUESTION_TYPES.join(', ')}`);
   }
@@ -140,8 +140,8 @@ export function writeGeneratedFiles(files) {
   }
 }
 
-export function nextSteps(slug, { amc = false, gaokao = false } = {}) {
-  const sourceStep = gaokao
+export function nextSteps(slug, { amc = false, gaokao = false, imo = false } = {}) {
+  const sourceStep = imo ? '1. Link the official IMO paper.' : gaokao
     ? '1. Fill sourceUrl with a candidate-recall page. The link text is 考生回憶與解析. Do not invent a correct rate, and do not credit CEEC or MAA.'
     : amc
       ? '1. Fill sourceUrl with the AoPS wiki problem page; the page credits © MAA automatically. Do not copy AoPS solutions or diagrams.'
@@ -165,12 +165,12 @@ export function nextSteps(slug, { amc = false, gaokao = false } = {}) {
 }
 
 function examContentTemplate({ title, description, year, subject, type, no, unit, date, amc, gaokao }) {
-  const sourceHint = gaokao
+  const sourceHint = subject === 'IMO' ? '完整題目見 IMO 官方試卷。' : gaokao
     ? '完整題目見考生回憶整理（填入 sourceUrl 後，連結文字是「考生回憶與解析」）。不整段轉載題幹、選項或試卷圖。'
     : amc
       ? '完整題目與選項見 AoPS 題目頁（填入 sourceUrl 後在此連結）；頁面會自動標示 © MAA 出處。'
       : '完整題目與選項見大考中心原卷（填入 sourceUrl 後在此連結）。';
-  const trapHint = gaokao
+  const trapHint = gaokao || subject === 'IMO'
     ? '待補：用題目數學本身說明常見錯誤步驟，考生卡在哪一個心智步驟。不要捏造答對率。'
     : amc
       ? '待補：誘答選項或常見錯誤步驟說明了什麼，考生卡在哪一個心智步驟（未查證的答對率不要寫成數據）。'
@@ -248,13 +248,13 @@ function main() {
   const gaokao = GAOKAO_EXAM_SUBJECTS.includes(options.subject);
   if (options.dryRun) {
     console.log(files.map((file) => file.relativePath).join('\n'));
-    console.log(nextSteps(slug, { amc, gaokao }));
+    console.log(nextSteps(slug, { amc, gaokao, imo: options.subject === 'IMO' }));
     return;
   }
 
   writeGeneratedFiles(files);
   console.log(files.map((file) => `Created ${file.relativePath}`).join('\n'));
-  console.log(nextSteps(slug, { amc, gaokao }));
+  console.log(nextSteps(slug, { amc, gaokao, imo: options.subject === 'IMO' }));
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

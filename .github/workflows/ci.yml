@@ -100,4 +100,4 @@ jobs:
         run: npm run smoke:explore -- vectors
 
       - name: Exam interaction checks
-        run: npx playwright test tests/exam-interactions.spec.ts
+        run: npx playwright test tests/exam-interactions.spec.ts tests/imo-exam.spec.ts

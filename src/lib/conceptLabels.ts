@@ -11,6 +11,9 @@ type ConceptArea = (typeof concepts)[number]['area'];
 
 /** slug → 英文名。缺漏或多出的 slug 會讓 typecheck 失敗。 */
 export const conceptLabelsEn = {
+  'worst-case-strategy': 'Worst-case strategies',
+  'inequalities': 'Inequalities',
+  'euler-circuit': 'Euler circuits',
   'trig-functions': 'Trigonometric functions',
   'trig-identities': 'Trigonometric identities',
   'law-of-sines-cosines': 'Sine law and cosine law',

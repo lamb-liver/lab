@@ -54,6 +54,9 @@ export const concepts = [
   { slug: 'inversion', label: '反演', area: '幾何' },
   { slug: 'hyperbolic-geometry', label: '雙曲幾何', area: '幾何' },
   { slug: 'circle-power', label: '圓冪', area: '幾何' },
+  { slug: 'worst-case-strategy', label: '最壞情況策略', area: '組合' },
+  { slug: 'inequalities', label: '不等式', area: '函數與多項式' },
+  { slug: 'euler-circuit', label: '歐拉迴路', area: '組合' },
 ] as const satisfies readonly Concept[];
 
 /** 領域顯示順序沿用 registry 首次出現順序，避免平行清單漂移。 */

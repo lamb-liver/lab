@@ -3,6 +3,10 @@ import { lazy, type ComponentType } from 'react';
 type RootProps = { locale?: 'en' };
 
 export const examRootBySlug = {
+  'imo-2024-5-turbo': lazy(() => import('../components/exam/TurboExamRoot')),
+  'imo-2001-2-radicals': lazy(() => import('../components/exam/RadicalsExamRoot')),
+  'imo-2020-3-pebbles': lazy(() => import('../components/exam/PebblesExamRoot')),
+  'imo-2011-2-windmill': lazy(() => import('../components/exam/WindmillExamRoot')),
   'amc12a-2024-20-random-points-area-probability': lazy(
     () => import('../components/exam/RandomPointsAreaProbabilityExamRoot'),
   ),

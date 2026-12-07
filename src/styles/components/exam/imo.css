@@ -1,0 +1,39 @@
+.imo-figure {
+  margin: 1rem 0;
+  padding: clamp(1rem, 3vw, 2rem);
+  border: 1px solid currentColor;
+  border-radius: 0.5rem;
+  display: grid;
+  gap: 0.85rem;
+}
+.imo-figure svg {
+  display: block;
+  width: 100%;
+  max-width: 32rem;
+  margin-inline: auto;
+  background: #152022;
+  color: #e9efea;
+  border-radius: 0.3rem;
+}
+.imo-figure label {
+  display: block;
+}
+.imo-figure input {
+  display: block;
+  width: 100%;
+  margin-block: 0.5rem;
+}
+.imo-figure select {
+  color: inherit;
+  background: var(--bg, Canvas);
+  font: inherit;
+  max-width: 100%;
+}
+.imo-figure table {
+  width: 100%;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+.imo-figure output {
+  font-variant-numeric: tabular-nums;
+}

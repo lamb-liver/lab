@@ -11,7 +11,7 @@
 export const taiwanExamSubjects = ['學測數A', '學測數B', '分科數甲'] as const;
 export const amcExamSubjects = ['AMC 12A', 'AMC 12B'] as const;
 export const gaokaoExamSubjects = ['高考數學'] as const;
-export const examSubjects = [...taiwanExamSubjects, ...amcExamSubjects, ...gaokaoExamSubjects] as const;
+export const examSubjects = [...taiwanExamSubjects, ...amcExamSubjects, ...gaokaoExamSubjects, 'IMO'] as const;
 
 export type ExamSubjectName = (typeof examSubjects)[number];
 
@@ -78,11 +78,11 @@ export function examSourceLabel(data: ExamSourceFields, locale?: 'en'): string {
   }
   if (locale === 'en') {
     const subject = EN_SUBJECT[data.subject] ?? data.subject;
-    if (isAmcSubject(data.subject)) return `${data.year} ${subject}, Problem #${data.questionNo}`;
+    if (isAmcSubject(data.subject) || data.subject === 'IMO') return `${data.year} ${subject}, Problem #${data.questionNo}`;
     const type = EN_QUESTION_TYPE[data.questionType] ?? data.questionType;
     return `${data.year} ${subject}, ${type} ${data.questionNo}`;
   }
-  if (isAmcSubject(data.subject)) {
+  if (isAmcSubject(data.subject) || data.subject === 'IMO') {
     return `${data.year} ${data.subject}・第${data.questionNo}題`;
   }
   return `${data.year} ${data.subject}・${data.questionType}${data.questionNo}`;
@@ -93,6 +93,9 @@ export function examSourceLinkLabels(
   subject: string,
   locale?: 'en',
 ): { source: string; analysis: string } {
+  if (subject === 'IMO') return locale === 'en'
+    ? { source: 'Official IMO paper', analysis: 'Solution' }
+    : { source: 'IMO 官方試卷', analysis: '解析' };
   if (locale === 'en') {
     if (isAmcSubject(subject)) return { source: 'AoPS problem page', analysis: 'Solutions' };
     if (isGaokaoSubject(subject)) return { source: 'Candidate-recall notes', analysis: 'Notes' };

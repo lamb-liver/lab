@@ -73,6 +73,7 @@ Works、Explore 與 Exam 是三套獨立互動架構；Works 與 Explore 分別�
 | 學測數A | `gsat-` | 大考中心試卷，附答對率出處 |
 | 分科數甲 | `ast-` | 大考中心試卷，附答對率出處 |
 | AMC 12A／12B | `amc12a-`、`amc12b-` | AoPS 題目頁，標示 © MAA |
+| 國際數學奧林匹亞 | `imo-` | IMO 官方試卷，標示年份與題號 |
 | 高考數學 | `gaokao-` | 考生回憶整理，每題至少兩個來源 |
 
 用 `npm run audit:public-pages` 查看公開與草稿篇數。每題的數學在 `src/exam/<slug>/geometry.ts`（附測試），畫面在 `src/systems/rendering/*ExamRender.ts`，React root 在 `src/components/exam/`。
