@@ -43,6 +43,6 @@ If $f(x)>-2$ holds exactly on $(1,2)$, then $a=-2$. Symmetry pushes the left sid
 
 ## What the figure shows
 
-- Drag “Cubic term”. This page fixes $a=1$, so the gold point is $(1,1)$. The white segment joins a pair of points on the curve, and its midpoint stays on the gold point.
+- Drag “Cubic term”. This page fixes $a=1$, so the gold point is $(1,1)$. The white segment samples $x=0.2$ and $x=1.8$. For any $0<t<1$, the identity $f(1-t)+f(1+t)=2a$ gives the same midpoint height $a$.
 - At cubic term $0$, the tangent at the center has slope $3$.
 - A larger cubic term lifts one side and lowers the other. The gold point and the short gold line stay put.

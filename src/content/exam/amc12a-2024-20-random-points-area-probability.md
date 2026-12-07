@@ -47,15 +47,15 @@ $$
 \frac{[APQ]}{[ABC]}=\frac{\frac12\,AP\cdot AQ\sin A}{\frac12\,AB\cdot AC\sin A}=xy.
 $$
 
-所求就是單位正方形中 $xy<\frac12$ 的面積。補集 $xy\ge\frac12$ 在曲線 $y=\frac{1}{2x}$ 上方，而且只出現在 $\left[\frac12,1\right]^2$ 裡：
+所求就是單位正方形中 $xy<\frac12$ 的面積。補集 $xy\ge\frac12$ 在曲線 $y=\frac{1}{2x}$ 上方，而且只出現在 $\left[\frac12,1\right]^2$ 裡。
+
+補集包住以 $\left(\frac12,1\right)$、$(1,1)$、$\left(1,\frac12\right)$ 為頂點的三角形（曲線下凸，弦在曲線上方），面積大於 $\frac18$；又被邊長 $\frac12$ 的正方形包住，面積小於 $\frac14$。所以機率介於 $\frac34$ 與 $\frac78$ 之間，選 (D)。
+
+若要求精確值，再積分算出補集面積：
 
 $$
 1-\int_{1/2}^{1}\left(1-\frac{1}{2x}\right)dx=\frac12+\frac{\ln2}{2}\approx0.8466.
 $$
-
-（$\frac1x$ 的積分與自然對數 $\ln$ 超出高中數學的學習內容，這裡只用來給出精確值。）
-
-不用積分也行：補集包住以 $\left(\frac12,1\right)$、$(1,1)$、$\left(1,\frac12\right)$ 為頂點的三角形（曲線下凸，弦在曲線上方），面積大於 $\frac18$；又被邊長 $\frac12$ 的正方形包住，面積小於 $\frac14$。所以機率介於 $\frac34$ 與 $\frac78$ 之間，選 (D)。
 
 ## 互動怎麼看
 

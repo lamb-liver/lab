@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
 import { exploreStageRootSlugs } from './components/explore/ExploreInteractiveStage';
-import { examStageRootSlugs } from './components/exam/ExamInteractiveStage';
 import { workStageRootSlugs } from './components/works/WorkInteractiveStage';
 import { examInteractiveSlugs } from './exam/interactiveRegistry';
 import { exploreInteractiveSlugs } from './explore/interactiveRegistry';
@@ -34,7 +33,6 @@ describe('registry ↔ content 同步', () => {
 
   it('examInteractiveSlugs 皆存在於 content/exam', () => {
     const contentSlugs = readContentSlugs('exam');
-    expect(examStageRootSlugs).toEqual([...examInteractiveSlugs].sort());
 
     for (const slug of examInteractiveSlugs) {
       expect(contentSlugs, `interactive slug missing content: ${slug}`).toContain(slug);

@@ -59,4 +59,4 @@ Check by listing: $P(X=1)=\tfrac{5}{125}$, $P(X=2)=\tfrac{60}{125}$, $P(X=3)=\tf
 
 - Press **One round**: three draws, the balls that appear light up, and the number of lit lamps is this round's $X$.
 - Press **100 rounds** or **1000 rounds**: each ball's bar settles near the dashed $\tfrac{61}{125}$, and the average of $X$ settles near $\tfrac{61}{25}=2.44$.
-- The five bars add up to the average of $X$. That is linearity of expectation.
+- After any positive number of rounds, the five bar heights sum exactly to the sample average of $X$: both count all lit lamps divided by the number of rounds. With more rounds this average approaches $61/25$.

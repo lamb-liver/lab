@@ -79,7 +79,6 @@ const exam = defineCollection({
 src/content/exam/{slug}.md
 src/pages/exam/index.astro
 src/pages/exam/[slug].astro
-src/exam/interactiveSlugs.ts
 src/exam/interactiveRegistry.ts
 src/exam/{slug}/*                      # 幾何與狀態
 src/components/exam/ExamInteractiveStage.tsx
@@ -94,7 +93,7 @@ public/images/exam-covers/{slug}.png   # 1600×1000 列表封面
 
 同步清單（比照 `architecture.md` 的 registry relationships）：
 `src/content/exam/{slug}.md`、`src/exam/interactiveRegistry.ts`、
-`src/components/exam/ExamInteractiveStage.tsx`、封面 SVG／PNG 與 frontmatter `coverImage`。
+對應的 ExamRoot、封面 SVG／PNG 與 frontmatter `coverImage`。
 `registry.sync.test.ts` 要加上 exam 的對應斷言。
 
 ## Exam 封面
@@ -193,7 +192,7 @@ E2 與既有三角疊合系列、E5 與機率／數列級數系列、E3 與空�
 ### 3. 程式與內容驗證
 
 - [ ] 純數學邏輯至少測試官方答案與每個非平凡分支／邊界
-- [ ] Exam content、interactive registry 與 `ExamInteractiveStage` 的 slug 完全同步
+- [ ] Exam content 的 slug 與 interactive registry 登記的 ExamRoot 相符
 - [ ] 列表篩選 `subject` 選項與實際條目一致
 - [ ] 以下指令全部成功：
 

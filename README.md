@@ -62,7 +62,7 @@ Explore: content → explore registry → ExploreInteractiveStage → ExploreRoo
 Exam:    content → exam registry → ExamInteractiveStage → ExamRoot → renderer
 ```
 
-Works、Explore 與 Exam 是三套獨立互動架構；新增頁面時必須同步各自的 content、registry 與 stage map。完整邊界見 [`docs/architecture.md`](docs/architecture.md)。
+Works、Explore 與 Exam 是三套獨立互動架構；Works 與 Explore 分別維護 registry 與 stage map；Exam 的題目代號與互動元件統一登記在 exam registry。完整邊界見 [`docs/architecture.md`](docs/architecture.md)。
 
 ## 試題視覺化（Exam）
 
@@ -80,7 +80,7 @@ Works、Explore 與 Exam 是三套獨立互動架構；新增頁面時必須同�
 新增一題：
 
 1. `npm run new:exam` 建立中文草稿，再補 `src/content/en/exam/<slug>.md`。
-2. 寫 `geometry.ts` 與測試、renderer、ExamRoot，接上 `src/exam/interactiveSlugs.ts` 與 `ExamInteractiveStage`。
+2. 寫 `geometry.ts` 與測試、renderer、ExamRoot，接上 `src/exam/interactiveRegistry.ts`。
 3. `npm run covers:exam` 產生封面；OG 圖在 build 時產生。
 4. 文案有新字時跑 `python3 scripts/subset-site-fonts.py`，再跑 `python3 scripts/check-font-glyphs.py`。
 5. 跑 `npm run typecheck`、`npm test`、`npm run audit:content`、`npm run audit:exam-covers`、`npm run build`、`npm run audit:integration`。

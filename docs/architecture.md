@@ -108,7 +108,7 @@ Keep these synchronized when adding an interactive Exam page:
 
 - `src/content/exam/{slug}.md`
 - `src/exam/interactiveRegistry.ts`
-- `src/components/exam/ExamInteractiveStage.tsx`
+- The Exam root component loaded by that registry entry
 - `scripts/exam-covers/{slug}.svg`, generated `public/images/exam-covers/{slug}.png`, and frontmatter `coverImage`
 
 ## 3D 空間向量共用層
