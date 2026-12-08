@@ -31,7 +31,7 @@ function readFrontmatterValue(body: string, key: string): string | null {
 }
 
 function readContentSlugFiles(
-  collection: ContentCollection,
+  collection: ContentCollection | 'en/exam',
   root = process.cwd(),
 ): ContentSlugFile[] {
   const dir = join(root, 'src/content', collection);
@@ -65,4 +65,11 @@ export function readPublishedContentSlugs(
       return readFrontmatterValue(body, 'draft') !== 'true';
     })
     .map((file) => file.slug);
+}
+
+export function publishedImoSlugs(english = false): string[] {
+  return readContentSlugFiles(english ? 'en/exam' : 'exam').filter(file=>{
+    const body = readFileSync(file.path,'utf8');
+    return readFrontmatterValue(body,'draft') !== 'true' && readFrontmatterValue(body,'subject') === 'IMO';
+  }).map(file=>file.slug);
 }

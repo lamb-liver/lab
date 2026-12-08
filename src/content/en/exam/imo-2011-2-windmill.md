@@ -34,4 +34,4 @@ Order the points by projection onto the normal. Follow the median rank, taking t
 
 ## What the figure shows
 
-Compare a supporting line and a balanced line on the same seven points. Follow interior point F through a turn and find the interval when it holds the pivot.
+Compare a supporting line and a balanced line on the same set of points. Follow interior point F through a turn and find the interval when it holds the pivot.
