@@ -8,6 +8,9 @@ questionNo: '5'
 unit: IMO · 最壞情況策略
 topics:
   - 最壞情況策略
+  - 蝸牛
+  - 棋盤
+  - 策略下界
 concepts:
   - worst-case-strategy
 sourceUrl: https://www.imo-official.org/problems/2024/

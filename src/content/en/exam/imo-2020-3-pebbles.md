@@ -8,6 +8,9 @@ questionNo: '3'
 unit: IMO · Euler circuits
 topics:
   - Euler circuits
+  - Pebbles
+  - Equal piles
+  - Graph theory
 concepts:
   - euler-circuit
 sourceUrl: https://www.imo-official.org/problems/2020/

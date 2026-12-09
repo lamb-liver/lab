@@ -8,6 +8,9 @@ questionNo: '2'
 unit: IMO · 幾何不變量
 topics:
   - 幾何不變量
+  - 風車
+  - 支點
+  - 投影
 concepts:
   - dot-cross-product
 sourceUrl: https://www.imo-official.org/problems/2011/

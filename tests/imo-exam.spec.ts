@@ -62,3 +62,59 @@ for (const english of [false, true]) {
     },
   );
 }
+
+for (const english of [false, true]) {
+  test(`search, return and coin steps (${english ? 'en' : 'zh'})`, async ({ page }) => {
+    const base = (english ? '/en' : '') + '/exam/';
+    await page.goto(base + '?subject=IMO');
+    const search = page.getByRole('searchbox');
+    const cards = page.locator('[data-card-grid] a:visible');
+    const cases = english
+      ? [
+          ['pebbles', 'pebbles'],
+          ['graph theory', 'pebbles'],
+          ['windmill', 'windmill'],
+          ['projection', 'windmill'],
+          ['snail', 'turbo'],
+          ['strategy lower bound', 'turbo'],
+          ['radicals', 'radicals'],
+          ['AM–GM', 'radicals'],
+          ['coin flipping', 'coins'],
+          ['induction', 'coins'],
+        ]
+      : [
+          ['彩石', 'pebbles'],
+          ['圖論', 'pebbles'],
+          ['風車', 'windmill'],
+          ['投影', 'windmill'],
+          ['蝸牛', 'turbo'],
+          ['策略下界', 'turbo'],
+          ['根式', 'radicals'],
+          ['算幾不等式', 'radicals'],
+          ['硬幣', 'coins'],
+          ['翻幣', 'coins'],
+          ['歸納法', 'coins'],
+        ];
+    for (const [word, slug] of cases) {
+      await search.fill(word);
+      await expect(cards).toHaveCount(1);
+      await expect(cards).toHaveAttribute('href', new RegExp(slug + '/?$'));
+    }
+    const query = cases.at(-1)![0];
+    await expect.poll(() => new URL(page.url()).searchParams.get('q')).toBe(query);
+    await cards.click();
+    const fig = page.locator('.imo-figure');
+    const next = fig.getByRole('button', { name: english ? 'Next step' : '下一步' });
+    await expect(fig).toContainText(english ? 'Flip coin 1' : '左起第 1 枚');
+    await next.click();
+    await expect(fig).toContainText(english ? 'Flip coin 2' : '左起第 2 枚');
+    await next.click();
+    await next.click();
+    await expect(next).toBeDisabled();
+    await fig.getByRole('button', { name: english ? 'Previous step' : '上一步' }).click();
+    await expect(next).toBeEnabled();
+    await page.locator('a[data-exam-list]').last().click();
+    await expect(search).toHaveValue(query);
+    await expect(cards).toHaveCount(1);
+  });
+}

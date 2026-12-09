@@ -7,7 +7,7 @@ export default function PebblesExamRoot({ locale }: { locale?: 'en' }) {
     [step, setStep] = useState(0);
   const colors = arrangements[mode];
   const rows = splitPackages(colors).flatMap((tour, t) =>
-    tour.map((edge, i) => ({ edge, t, pile: i % 2 })),
+    tour.map((hop, i) => ({ ...hop, t, pile: i % 2 })),
   );
   return (
     <ImoFigure label={en ? 'Alternating packages' : '沿迴路交替分包'}>
@@ -66,23 +66,22 @@ export default function PebblesExamRoot({ locale }: { locale?: 'en' }) {
       <table>
         <thead>
           <tr>
-            {(en
-              ? ['Tour', 'Weights', 'Colors at edge ends', 'Pile']
-              : ['迴路', '重量', '邊的兩端顏色', '堆別']
-            ).map((h) => (
-              <th key={h}>{h}</th>
-            ))}
+            {(en ? ['Tour', 'Weights', 'Move', 'Pile'] : ['迴路', '重量', '行走方向', '堆別']).map(
+              (h) => (
+                <th key={h}>{h}</th>
+              ),
+            )}
           </tr>
         </thead>
         <tbody>
-          {rows.map(({ edge, t, pile }, i) => (
-            <tr key={edge}>
+          {rows.map(({ edge, from, to, t, pile }, i) => (
+            <tr key={edge} aria-current={i === step - 1 ? 'step' : undefined}>
               <td>{t + 1}</td>
               <td>
                 {edge + 1} + {12 - edge}
               </td>
               <td>
-                {'ABC'[colors[edge]]} ↔ {'ABC'[colors[11 - edge]]}
+                {'ABC'[from]} → {'ABC'[to]}
               </td>
               <td>{i < step ? pile + 1 : '—'}</td>
             </tr>

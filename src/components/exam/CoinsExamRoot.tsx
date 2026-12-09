@@ -9,6 +9,7 @@ export default function CoinsExamRoot({ locale }: { locale?: 'en' }) {
     current = path[step],
     n = start.length;
   const levels = coinLayers(n);
+  const heads = [...current].filter((coin) => coin === 'H').length;
   function select(state: string) {
     setStart(state);
     setStep(0);
@@ -37,6 +38,11 @@ export default function CoinsExamRoot({ locale }: { locale?: 'en' }) {
             ))}
         </select>
       </label>
+      <p>
+        {en
+          ? 'H means heads, T means tails. Count heads to find the next coin to flip.'
+          : 'H 是正面，T 是反面。數一數正面，就知道下一步要翻從左數第幾枚。'}
+      </p>
       <svg
         viewBox={`0 0 300 ${levels.length * 26 + 6}`}
         role="img"
@@ -87,6 +93,23 @@ export default function CoinsExamRoot({ locale }: { locale?: 'en' }) {
         })}
       </svg>
       <Range label={en ? 'Step' : '步數'} value={step} max={path.length - 1} change={setStep} />
+      <div className="imo-step-buttons">
+        <button type="button" disabled={step === 0} onClick={() => setStep(step - 1)}>
+          {en ? 'Previous step' : '上一步'}
+        </button>
+        <button type="button" disabled={step === path.length - 1} onClick={() => setStep(step + 1)}>
+          {en ? 'Next step' : '下一步'}
+        </button>
+      </div>
+      <p aria-live="polite">
+        {heads
+          ? en
+            ? `Heads: ${heads}. Flip coin ${heads} from the left.`
+            : `正面有 ${heads} 枚，下一步翻左起第 ${heads} 枚。`
+          : en
+            ? 'All tails: stop here.'
+            : '全是反面，翻幣停止。'}
+      </p>
       <output>
         {current} · {en ? 'Steps left' : '剩餘步數'} {path.length - 1 - step} ·{' '}
         {en ? 'Mean over all starts' : '所有起點平均'} {(n * (n + 1)) / 4}

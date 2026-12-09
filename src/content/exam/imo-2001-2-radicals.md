@@ -8,6 +8,8 @@ questionNo: '2'
 unit: IMO · 齊次不等式
 topics:
   - 齊次不等式
+  - 根式
+  - 算幾不等式
 concepts:
   - inequalities
 sourceUrl: https://www.imo-official.org/problems/2001/

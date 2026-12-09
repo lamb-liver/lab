@@ -4,6 +4,7 @@ import { getEnOgImagePath } from '../../../lib/enOgPaths';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import Breadcrumb from '../../../components/Breadcrumb.astro';
 import CanvasPlaceholder from '../../../components/CanvasPlaceholder.astro';
+import ExamReturnLink from '../../../components/exam/ExamReturnLink.astro';
 import ExamInteractiveStage from '../../../components/exam/ExamInteractiveStage';
 import RelatedLinks from '../../../components/RelatedLinks.astro';
 import Giscus from '../../../components/Giscus.astro';
@@ -120,7 +121,7 @@ const relatedItems: RelatedRef[] = [
           { label: entry.data.title },
         ]}
       />
-      <a href="/en/exam" class="back-link back-link--top">← Back to exams</a>
+      <ExamReturnLink subject={entry.data.subject} locale="en" top />
     </div>
 
     <header class="page-header">
@@ -175,6 +176,6 @@ const relatedItems: RelatedRef[] = [
     <Giscus locale="en" />
     <FitKatexDisplay />
 
-    <a href="/en/exam" class="back-link">← Back to exams</a>
+    <ExamReturnLink subject={entry.data.subject} locale="en" />
   </div>
 </BaseLayout>

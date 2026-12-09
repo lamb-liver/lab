@@ -1,0 +1,25 @@
+---
+interface Props { subject: string; locale?: 'en'; top?: boolean }
+const { subject, locale, top } = Astro.props;
+const base = locale === 'en' ? '/en/exam' : '/exam';
+const generic = locale === 'en' ? '← Back to exams' : '← 返回試題視覺化';
+const label = subject === 'IMO' ? (locale === 'en' ? '← All IMO problems' : '← 查看全部 IMO 題目') : generic;
+---
+<a class:list={['back-link', { 'back-link--top': top }]} href={subject === 'IMO' ? base + '/?subject=IMO' : base}
+  data-exam-list={base} data-return-label={generic}>{label}</a>
+<script>
+  if (document.referrer) {
+    const from = new URL(document.referrer);
+    for (const link of document.querySelectorAll<HTMLAnchorElement>('a[data-exam-list]')) {
+      const base = link.dataset.examList!;
+      if (from.origin !== location.origin || from.pathname.replace(/\/$/, '') !== base) continue;
+      const list = new URL(base + '/', location.origin);
+      for (const key of ['subject', 'q']) {
+        const value = from.searchParams.get(key);
+        if (value) list.searchParams.set(key, value);
+      }
+      link.href = list.href;
+      link.textContent = link.dataset.returnLabel!;
+    }
+  }
+</script>

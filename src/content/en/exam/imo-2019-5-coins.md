@@ -8,6 +8,9 @@ questionNo: '5'
 unit: IMO · Termination and expectation
 topics:
   - Termination and expectation
+  - Coins
+  - Coin flipping
+  - Mathematical induction
 concepts:
   - expected-value
   - permutation-combination

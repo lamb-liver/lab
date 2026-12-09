@@ -3,17 +3,18 @@ export function splitPackages(colors: readonly number[]) {
   const count = colors.length / 2;
   const edges = Array.from({ length: count }, (_, i) => [colors[i], colors[colors.length - 1 - i]]);
   const used = new Set<number>();
-  const tours: number[][] = [];
+  const tours: { edge: number; from: number; to: number }[][] = [];
   for (let first = 0; first < count; first++) {
     if (used.has(first)) continue;
     const stack = [{ color: edges[first][0], incoming: -1 }];
-    const tour: number[] = [];
+    const tour: (typeof tours)[number] = [];
     while (stack.length) {
       const { color, incoming } = stack[stack.length - 1];
       const i = edges.findIndex(([a, b], j) => !used.has(j) && (a === color || b === color));
       if (i < 0) {
         stack.pop();
-        if (incoming >= 0) tour.push(incoming);
+        if (incoming >= 0)
+          tour.push({ edge: incoming, from: stack[stack.length - 1].color, to: color });
       } else {
         used.add(i);
         const [a, b] = edges[i];

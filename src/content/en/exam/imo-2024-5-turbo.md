@@ -8,6 +8,9 @@ questionNo: '5'
 unit: IMO · Worst-case strategy
 topics:
   - Worst-case strategy
+  - Snail
+  - Board
+  - Strategy lower bound
 concepts:
   - worst-case-strategy
 sourceUrl: https://www.imo-official.org/problems/2024/

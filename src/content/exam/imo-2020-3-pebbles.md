@@ -8,6 +8,9 @@ questionNo: '3'
 unit: IMO · 歐拉迴路
 topics:
   - 歐拉迴路
+  - 彩石
+  - 分堆
+  - 圖論
 concepts:
   - euler-circuit
 sourceUrl: https://www.imo-official.org/problems/2020/

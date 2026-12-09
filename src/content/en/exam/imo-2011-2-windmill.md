@@ -8,6 +8,9 @@ questionNo: '2'
 unit: IMO · Geometric invariants
 topics:
   - Geometric invariants
+  - Windmill
+  - Pivot
+  - Projection
 concepts:
   - dot-cross-product
 sourceUrl: https://www.imo-official.org/problems/2011/

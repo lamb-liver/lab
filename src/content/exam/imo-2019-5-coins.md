@@ -8,6 +8,9 @@ questionNo: '5'
 unit: IMO · 終止性與期望值
 topics:
   - 終止性與期望值
+  - 硬幣
+  - 翻幣
+  - 數學歸納法
 concepts:
   - expected-value
   - permutation-combination

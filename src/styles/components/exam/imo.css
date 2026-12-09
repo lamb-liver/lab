@@ -37,3 +37,18 @@
 .imo-figure output {
   font-variant-numeric: tabular-nums;
 }
+.imo-step-buttons {
+  display: flex;
+  gap: .75rem;
+}
+.imo-step-buttons button, .imo-figure select {
+  min-height: 44px;
+}
+.imo-step-buttons button {
+  font: inherit;
+  padding-inline: 1rem;
+}
+.imo-figure tr[aria-current="step"] {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}

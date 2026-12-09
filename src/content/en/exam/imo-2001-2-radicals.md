@@ -8,6 +8,8 @@ questionNo: '2'
 unit: IMO · Homogeneous inequalities
 topics:
   - Homogeneous inequalities
+  - Radicals
+  - AM–GM inequality
 concepts:
   - inequalities
 sourceUrl: https://www.imo-official.org/problems/2001/
