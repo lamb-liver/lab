@@ -1,6 +1,6 @@
 # Self-hosted TC webfonts
 
-Site typography roles (see `src/styles/fonts.css` + `src/styles/tokens.css`):
+For missing glyphs on a page, identify the CSS token below, then check `src/styles/fonts.css`, `src/styles/tokens.css` and the [subset instructions](#subsetting). If a symbol is missing only in an English social preview image, check the separate [OG fonts](../../scripts/og-fonts/README.md).
 
 | Role | CSS token | Family | Source |
 | --- | --- | --- | --- |

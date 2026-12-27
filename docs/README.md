@@ -2,6 +2,12 @@
 
 規格、架構與編輯指南集中於此目錄。Works、Explore 與 Exam 的網站正文位於 [`src/content/`](../src/content/)。
 
+## 依修改內容選文件
+
+- **修改公式或解說**　先看[編輯規則](editing-rules.md)，再用[數學內容清單](math-content-review-checklist.md)核對定義與例外條件。
+- **修改互動畫布**　先查[架構](architecture.md)確認程式位置，再依[前端驗證流程](frontend-validation.md)測試。
+- **處理讀者回報**　依[留言處理指南](feedback.md)判斷是否開 Issue。
+
 ## 入口
 
 | 文件 | 說明 |
